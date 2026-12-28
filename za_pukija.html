@@ -27,7 +27,7 @@ const WHITE=[244,248,251,254,255,231], PINK=[125,162,168,205,211,218,225],
  YELLOW=[136,178,214,220,226,229], ORANGE=[130,166,202,208,214,216],
  GOLD=[94,136,178,214,220], DARK=[52,58,94,130,136],
  GREENS=[22,28,28,34,35,71,77,114], PAPER=[101,144,187,223,230,231],
- RIBBON=[88,125,161,197,204,211], HEART_COLORS=[218], PEONY=[175,211,218,218,224,225,231],
+ RIBBON=[88,125,161,197,204,211], HEART_COLORS=[218], BOZUR=[175,211,218,218,224,225,231],
  MSG_COLORS=[161,168,205,211,218,225,218,211,205,168];
 const SHADE=".:-=+*%@", PETAL="+*#%";
 const DISC=[[WHITE,ORANGE,13],[PINK,GOLD,8],[RED,DARK,6],[PURPLE,GOLD,7],[YELLOW,DARK,12],[ORANGE,DARK,9]];
@@ -39,8 +39,8 @@ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const pts=[], cvitovi=[], babies=[], sparkles=[];
 
 
-function addPeony(pos){
- cvitovi.push({p:pos,kind:"peony",R:.21});
+function addBozur(pos){
+ cvitovi.push({p:pos,kind:"bozur",R:.21});
 }
 function buildScene(){
  const rnd=rndGen(21), neck=[0,-.12,0], C=[0,.12,0], D=.64, N=10, golden=Math.PI*(3-Math.sqrt(5)), heads=[];
@@ -54,7 +54,7 @@ function buildScene(){
  heads.forEach(([pos,axis],idx)=>{
   const base=add(pos,axis,-.03);
   for(let j=0;j<70;j++){const t=j/69,p=base.map((v,k)=>v+(neck[k]-v)*t);pts.push({p,n:[axis[0],0,axis[2]],pal:GREENS,tone:-.15,two:true});}
-  if(idx===0){discI++;addPeony(pos);}
+  if(idx===0){discI++;addBozur(pos);}
   else if(idx===3||idx===8){const nT=idx===3?0:1;cvitovi.push({p:pos,kind:"tulipan",pal:TULIPANI[nT],cpal:null,n:0,R:.11,seed:rand(rnd,0,6.28)});}
   else {const [pal,cpal,n]=DISC[discI++%DISC.length];cvitovi.push({p:pos,kind:"disc",pal,cpal,n,R:rand(rnd,.12,.14),seed:rand(rnd,0,6.28)});}
  });
@@ -121,8 +121,8 @@ function render(t){
  }
 
  for(const f of cvitovi){const [fx,fy,zt,fac]=project(...f.p),rx=f.R*fac*sx,ry=f.R*fac*scale,dim=-.4*(1-Math.max(0,Math.min(1,(zt+.6)/1.2))),rot=f.seed+ang*.7;
-  if(f.kind==="peony"){
-   // ruzicasti bozur: cetiri sloja valovitih latica
+  if(f.kind==="bozur"){
+   // bozur
    const py=fy+1, spin=ang*.35;
    const LAYERS=[[1,7,0,0],[.76,6,.5,1],[.53,5,1.1,2],[.30,3,.3,3]]; // radijus, broj latica, zakret, svjetlina
    for(let row=Math.floor(py-ry)-1;row<=Math.floor(py+ry)+1;row++){const dy=(row+.5-py)/ry;
@@ -137,7 +137,7 @@ function render(t){
      if(rim)ch=Math.abs(dx)>Math.abs(dy)*1.3?(dx<0?"(":")"):Math.abs(dy)>Math.abs(dx)*1.3?"~":(dx*dy>0?"/":"\\");
      else ch=notch?":":["%","*","#","&"][hit.lift];
      if(s<.12){ch="@";i=2;}
-     plot(col,row,zt+.15+hit.lift*.001,ch,PEONY[i]);
+     plot(col,row,zt+.15+hit.lift*.001,ch,BOZUR[i]);
     }
    }
    continue;
@@ -163,7 +163,7 @@ function render(t){
  const mrow=rows-2,start=Math.max(0,Math.floor((BW-MESSAGE.length)/2)),shift=Math.floor(t*6);
  [...MESSAGE].forEach((ch,i)=>{if(start+i<cols){chars[mrow][start+i]=ch;colors[mrow][start+i]=MSG_COLORS[(i+shift)%MSG_COLORS.length];}});
  drawKitty(t);
- // helo kitster animacija krece (14 sekundi)
+ // maca animacija 14sekundi
  function drawKitty(t){
   const T=t%14, R=String.raw, ease=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u);};
   const walking=T<4, x=Math.round(112+32*ease(T/4)), step=walking?Math.floor(T*5)%2:0, top=31-step;
